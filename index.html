@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050607">
+<title>HEV EISDISCO</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--y:#efff00;--bg:#050607;--c:#0b0e10;--l:#23292d;--m:#858d92}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(70% 30% at 50% 0,#182000,transparent 65%),var(--bg);color:#f8f8f8;font-family:Inter,Arial,sans-serif;padding-bottom:80px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.025;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:40px 40px}
+header{height:66px;position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:0 17px;background:#050607dd;backdrop-filter:blur(18px);border-bottom:1px solid var(--l)}
+.logo{font-weight:900;font-style:italic}.logo span,.tiny,.deckno{color:var(--y)}.live{border:1px solid #667000;border-radius:12px;padding:8px 11px;color:var(--y);font-size:9px;font-weight:800}.live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#69ff99;box-shadow:0 0 10px #69ff99;margin-right:5px}
+main{width:min(850px,calc(100% - 26px));margin:auto}.hero{padding:30px 0 14px}.tiny{font-size:9px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(38px,11vw,72px);line-height:.88;letter-spacing:-4px;margin:10px 0}.hero h1 span{color:transparent;-webkit-text-stroke:1px #ddd}.hero p{font-size:12px;color:var(--m);line-height:1.6}
+.card,.now{background:#0b0e10ee;border:1px solid var(--l);border-radius:19px;padding:17px;margin:13px 0;box-shadow:0 20px 60px #0007}.now{display:flex;gap:13px;align-items:center}.cover{width:70px;height:70px;border-radius:10px;background:linear-gradient(135deg,#222,#555);object-fit:cover}.nowtext{flex:1;min-width:0}.title{font-size:18px;font-weight:900;margin:5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.artist{font-size:11px;color:var(--m)}.meter{display:flex;gap:3px;align-items:end;height:50px}.meter i{width:4px;background:var(--y);border-radius:3px}.meter i:nth-child(1){height:25%}.meter i:nth-child(2){height:55%}.meter i:nth-child(3){height:90%}.meter i:nth-child(4){height:45%}.meter i:nth-child(5){height:100%}
+.deck{display:grid;grid-template-columns:1fr 145px 1fr;gap:6px;margin:13px 0}.turn,.mixer{height:138px;border:1px solid var(--l);border-radius:15px;background:linear-gradient(145deg,#151a1d,#080a0b);position:relative;overflow:hidden}.turn{display:grid;place-items:center}.vinyl{width:112px;height:112px;border-radius:50%;background:repeating-radial-gradient(circle,#070808 0 3px,#191c1d 4px,#080909 6px);box-shadow:0 12px 30px #000;animation:spin 8s linear infinite}.turn:last-child .vinyl{animation-direction:reverse}.vinyl:after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:var(--y);top:50%;left:50%;transform:translate(-50%,-50%)}@keyframes spin{to{transform:rotate(360deg)}}.deckno{position:absolute;left:9px;bottom:7px;font-size:10px;font-weight:900}.mixer{padding:10px}.mixer:before{content:"HEV MIX";font-size:8px;letter-spacing:1px;font-weight:900;color:#aaa}.channels{display:flex;height:105px;gap:6px;justify-content:center}.ch{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-around}.knob{width:19px;height:19px;border-radius:50%;background:linear-gradient(145deg,#444,#0b0d0e);border:1px solid #555}.fader{width:4px;height:48px;border-radius:4px;background:linear-gradient(to top,#303538 60%,var(--y) 60%)}.cross{height:4px;background:#555;width:70%;margin:auto}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.head h2{font-size:18px;margin:4px 0}.search{display:flex;gap:8px}.search input,.name{width:100%;background:#07090a;border:1px solid #293034;border-radius:12px;color:#fff;padding:14px;outline:0;font:inherit;font-size:12px}.search input:focus,.name:focus{border-color:var(--y)}button{font:inherit;font-weight:900;cursor:pointer}.search button,.submit{border:0;background:var(--y);color:#050607;border-radius:12px;padding:0 16px}.results,.queue{display:grid;gap:7px;margin-top:9px}.result,.q{background:#080a0b;border:1px solid #171c1f;border-radius:12px;padding:9px;display:flex;align-items:center;gap:10px;cursor:pointer}.result.sel{border-color:#efff0060;background:#111500}.rcover{width:44px;height:44px;border-radius:8px;background:#222;object-fit:cover}.rinfo{flex:1;min-width:0}.rtitle,.qt{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rartist,.qa{font-size:10px;color:var(--m);margin-top:3px}.plus{font-size:22px;color:var(--y)}.birthday{background:radial-gradient(circle at 90% 0,#efff0018,transparent 40%),#0b0e10}.name{display:block;margin-bottom:9px}.selected{padding:13px;border:1px dashed #efff0060;border-radius:12px;color:var(--y);font-size:11px;margin-bottom:9px}.submit{height:48px;width:100%}.q{display:grid;grid-template-columns:34px 1fr auto;cursor:default}.num{width:29px;height:29px;border:1px solid #596000;border-radius:50%;display:grid;place-items:center;color:var(--y);font-size:10px;font-weight:900}.badge{font-size:8px;font-weight:900;background:var(--y);color:#050607;border-radius:99px;padding:6px}.empty{text-align:center;color:#687176;padding:23px;font-size:11px}
+nav{position:fixed;bottom:0;left:0;right:0;height:70px;background:#07090af5;backdrop-filter:blur(18px);border-top:1px solid var(--l);display:flex;z-index:6}nav a{flex:1;text-align:center;padding-top:13px;text-decoration:none;color:#747c80;font-size:9px;font-weight:900}nav a b{display:block;font-size:18px;margin-bottom:4px}nav a:first-child{color:var(--y)}
+.toast{position:fixed;left:14px;right:14px;bottom:82px;background:var(--y);color:#050607;border-radius:12px;padding:12px;text-align:center;font-size:11px;font-weight:900;transform:translateY(130px);transition:.2s;z-index:10}.toast.show{transform:none}
+@media(min-width:700px){body{padding-bottom:20px}nav{display:none}.deck{grid-template-columns:1fr 190px 1fr}.turn,.mixer{height:170px}.vinyl{width:138px;height:138px}}
+</style>
+</head>
+<body>
+<header><div class="logo">HEV <span>EISDISCO</span></div><div class="live"><i></i>LIVE</div></header>
+<main>
+<section class="hero"><div class="tiny">THE OFFICIAL HEV EISDISCO</div><h1>YOUR MUSIC.<br><span>YOUR NIGHT.</span></h1><p>Wünsch dir deinen Song, schick ihn direkt zum DJ und sieh live, was als Nächstes auf dem Eis läuft.</p></section>
+
+<section class="now"><img id="nowCover" class="cover" alt=""><div class="nowtext"><div class="tiny">AKTUELL AUF DEM EIS</div><div id="nowTitle" class="title">Noch kein Song</div><div id="nowArtist" class="artist">Der DJ startet gleich.</div></div><div class="meter"><i></i><i></i><i></i><i></i><i></i></div></section>
+
+<section class="deck"><div class="turn"><div class="vinyl"></div><div class="deckno">01</div></div><div class="mixer"><div class="channels"><div class="ch"><div class="knob"></div><div class="knob"></div><div class="fader"></div></div><div class="ch"><div class="knob"></div><div class="knob"></div><div class="fader"></div></div><div class="ch"><div class="knob"></div><div class="knob"></div><div class="fader"></div></div></div><div class="cross"></div></div><div class="turn"><div class="vinyl"></div><div class="deckno">02</div></div></section>
+
+<section class="card" id="request"><div class="head"><div><div class="tiny">TRACK REQUEST</div><h2>SONG WÜNSCHEN</h2></div></div><div class="search"><input id="searchInput" placeholder="Song oder Künstler suchen..."><button id="searchBtn">SUCHEN</button></div><div id="results" class="results"></div></section>
+
+<section class="card birthday" id="birthday"><div class="head"><div><div class="tiny">🎂 BIRTHDAY ROOM</div><h2>DEIN BIRTHDAY-WUNSCH</h2></div></div><input id="birthdayName" class="name" maxlength="40" placeholder="Dein Name..."><div id="birthdaySong" class="selected">Noch kein Song ausgewählt</div><button id="birthdayBtn" class="submit">🎂 WUNSCH ABSENDEN</button></section>
+
+<section class="card" id="queueSection"><div class="head"><div><div class="tiny">LIVE QUEUE</div><h2>WARTESCHLANGE</h2></div><span class="badge">LIVE</span></div><div id="queue" class="queue"><div class="empty">Warteschlange wird geladen…</div></div></section>
+</main>
+<nav><a href="#request"><b>⌕</b>WUNSCH</a><a href="#queueSection"><b>♫</b>QUEUE</a><a href="#birthday"><b>♧</b>BIRTHDAY</a></nav><div id="toast" class="toast"></div>
+
+<script src="config.js"></script>
+<script>
+const cfg=window.HEV_CONFIG||{}, db=(cfg.supabaseUrl&&cfg.supabaseKey)?supabase.createClient(cfg.supabaseUrl,cfg.supabaseKey):null;
+let selectedSong=null;
+const $=x=>document.getElementById(x), esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2500)}
+function demo(q){return [["Blinding Lights","The Weeknd"],["Wake Me Up","Avicii"],["Summer","Calvin Harris"],["Titanium","David Guetta"],["I Gotta Feeling","The Black Eyed Peas"],["Levels","Avicii"],["Don't Start Now","Dua Lipa"],["One Kiss","Calvin Harris & Dua Lipa"]].filter(x=>(x[0]+" "+x[1]).toLowerCase().includes(q.toLowerCase())).map(x=>({title:x[0],artist:x[1]}))}
+async function searchSongs(){
+ const q=$("searchInput").value.trim();if(!q)return;$("results").innerHTML='<div class="empty">Suche…</div>';
+ try{let songs;if(cfg.searchApi){const r=await fetch(cfg.searchApi+"?q="+encodeURIComponent(q));if(!r.ok)throw 0;songs=(await r.json()).tracks||[]}else songs=demo(q);
+ $("results").innerHTML=songs.length?songs.map((s,i)=>`<div class="result" data-i="${i}"><div class="rcover"></div><div class="rinfo"><div class="rtitle">${esc(s.title)}</div><div class="rartist">${esc(s.artist)}</div></div><div class="plus">+</div></div>`).join(""):'<div class="empty">Keinen Song gefunden.</div>';
+ document.querySelectorAll(".result").forEach((e,i)=>e.onclick=()=>{selectedSong=songs[i];document.querySelectorAll(".result").forEach(x=>x.classList.remove("sel"));e.classList.add("sel");$("birthdaySong").textContent="♪ "+songs[i].title+" — "+songs[i].artist;toast("Song ausgewählt")});
+ }catch(e){$("results").innerHTML='<div class="empty">Song-Suche momentan nicht erreichbar.</div>'}
+}
+async function sendBirthday(){
+ const name=$("birthdayName").value.trim();if(!name)return toast("Bitte deinen Namen eingeben");if(!selectedSong)return toast("Bitte zuerst einen Song auswählen");
+ if(!db)return toast("Supabase ist noch nicht eingerichtet");
+ const {error}=await db.from(cfg.requestsTable||"requests").insert({title:selectedSong.title,artist:selectedSong.artist,cover_url:selectedSong.cover_url||null,spotify_id:selectedSong.spotify_id||null,uri:selectedSong.uri||null,status:"pending",type:"birthday",birthday_name:name});
+ if(error){console.error(error);return toast("Wunsch konnte nicht gesendet werden")} $("birthdayName").value="";toast("🎂 Birthday-Wunsch an den DJ gesendet!")
+}
+async function loadQueue(){
+ if(!db)return $("queue").innerHTML='<div class="empty">Supabase-Konfiguration fehlt.</div>';
+ const t=cfg.requestsTable||"requests",r=await db.from(t).select("*").in("status",["pending","accepted","approved"]).order("position",{ascending:true,nullsFirst:false}).order("created_at",{ascending:true}).limit(20);
+ if(r.error)return $("queue").innerHTML='<div class="empty">Queue konnte nicht geladen werden.</div>';
+ const a=r.data||[];$("queue").innerHTML=a.length?a.map((x,i)=>`<div class="q"><div class="num">${String(i+1).padStart(2,"0")}</div><div><div class="qt">${esc(x.title)}</div><div class="qa">${esc(x.artist)}</div></div>${x.type==="birthday"?'<div class="badge">🎂 BIRTHDAY</div>':''}</div>`).join(""):'<div class="empty">Noch keine Wünsche in der Warteschlange.</div>';
+}
+async function loadNow(){if(!db)return;const r=await db.from(cfg.requestsTable||"requests").select("*").eq("status","playing").order("created_at",{ascending:false}).limit(1).maybeSingle();if(r.data){$("nowTitle").textContent=r.data.title||"—";$("nowArtist").textContent=r.data.artist||"—";if(r.data.cover_url)$("nowCover").src=r.data.cover_url}}
+$("searchBtn").onclick=searchSongs;$("searchInput").onkeydown=e=>e.key==="Enter"&&searchSongs();$("birthdayBtn").onclick=sendBirthday;loadQueue();loadNow();
+if(db)db.channel("hev-live").on("postgres_changes",{event:"*",schema:"public",table:cfg.requestsTable||"requests"},()=>{loadQueue();loadNow()}).subscribe();
+</script>
+</body>
+</html>
